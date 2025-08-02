@@ -4,6 +4,7 @@ import com.game.entity.Player;
 import com.game.entity.Profession;
 import com.game.entity.Race;
 import com.game.repository.PlayerRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -14,20 +15,26 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 
+@Slf4j
 @Service
 public class PlayerService {
     private final PlayerRepository playerRepository;
 
     public PlayerService(@Autowired PlayerRepository playerRepository) {
         this.playerRepository = playerRepository;
+        log.info("new PlayerService");
     }
 
     public List<Player> getAll(int pageNumber, int pageSize) {
-        return playerRepository.getAll(pageNumber, pageSize);
+        List<Player> players = playerRepository.getAll(pageNumber, pageSize);
+        log.info("Get all players:  {}", players.size());
+        return players;
     }
 
     public Integer getAllCount() {
-        return playerRepository.getAllCount();
+        Integer count = playerRepository.getAllCount();
+        log.info("Count players:  {}", count);
+        return count;
     }
 
     public Player createPlayer(String name, String title, Race race, Profession profession, long birthday, boolean banned, int level) {
@@ -39,8 +46,9 @@ public class PlayerService {
         player.setBirthday(new Date(birthday));
         player.setBanned(banned);
         player.setLevel(level);
-
-        return playerRepository.save(player);
+        Player saved = playerRepository.save(player);
+        log.info("Created: {}", saved);
+        return saved;
     }
 
     public Player updatePlayer(long id, String name, String title, Race race, Profession profession, Boolean banned) {
@@ -75,6 +83,7 @@ public class PlayerService {
 
         if (needUpdate) {
             playerRepository.update(player);
+            log.info("Updated: {}", player);
         }
 
         return player;
@@ -87,6 +96,7 @@ public class PlayerService {
         }
 
         playerRepository.delete(player);
+        log.info("Deleted: {}", player);
         return player;
     }
 }

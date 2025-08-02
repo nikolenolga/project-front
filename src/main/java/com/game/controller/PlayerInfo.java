@@ -12,4 +12,18 @@ public class PlayerInfo {
     public Long birthday;
     public Boolean banned;
     public Integer level;
+
+    @Override
+    public String toString() {
+        return "PlayerInfo{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", title='" + title + '\'' +
+                ", race=" + race +
+                ", profession=" + profession +
+                ", birthday=" + birthday +
+                ", banned=" + banned +
+                ", level=" + level +
+                '}';
+    }
 }

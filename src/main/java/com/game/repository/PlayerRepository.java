@@ -3,6 +3,7 @@ package com.game.repository;
 import com.game.entity.Player;
 import com.game.entity.Profession;
 import com.game.entity.Race;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
 import java.util.Comparator;
@@ -12,6 +13,7 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Repository
 public class PlayerRepository {
     private static final List<Player> storage = new CopyOnWriteArrayList<Player>() {{
@@ -56,6 +58,10 @@ public class PlayerRepository {
         add(new Player(50L, "Ардонг", "Вспышк A", Race.HUMAN, Profession.WARRIOR, new Date(1217537160000L), false, 21));
         add(new Player(52L, "Аттирис", "и.о.Карвандоса", Race.ELF, Profession.SORCERER, new Date(1245050800000L), true, 34));
     }};
+
+    public PlayerRepository() {
+        log.info("new PlayerRepository with [{}] players", storage.size());
+    }
 
     public List<Player> getAll(int pageNumber, int pageSize) {
         return storage.stream()

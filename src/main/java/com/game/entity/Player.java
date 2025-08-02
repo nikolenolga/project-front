@@ -1,7 +1,10 @@
 package com.game.entity;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.Date;
 
+@Slf4j
 public class Player {
     private Long id;
     private String name;
@@ -88,5 +91,13 @@ public class Player {
 
     public void setLevel(Integer level) {
         this.level = level;
+    }
+
+    @Override
+    public String toString() {
+        return "Player{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                '}';
     }
 }
