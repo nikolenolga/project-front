@@ -59,10 +59,12 @@ public class PlayerService {
 
         boolean needUpdate = false;
 
+        //noinspection deprecation
         if (!StringUtils.isEmpty(name) && name.length() <= 12) {
             player.setName(name);
             needUpdate = true;
         }
+        //noinspection deprecation
         if (!StringUtils.isEmpty(title) && title.length() <= 30) {
             player.setTitle(title);
             needUpdate = true;

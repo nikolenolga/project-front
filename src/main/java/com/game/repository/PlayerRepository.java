@@ -13,6 +13,7 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
+@SuppressWarnings("SpellCheckingInspection")
 @Slf4j
 @Repository
 public class PlayerRepository {
@@ -69,7 +70,6 @@ public class PlayerRepository {
                 .skip((long) pageNumber * pageSize)
                 .limit(pageSize)
                 .collect(Collectors.toList());
-
     }
 
     public int getAllCount() {
@@ -82,6 +82,7 @@ public class PlayerRepository {
         return player;
     }
 
+    @SuppressWarnings("UnusedReturnValue")
     public Player update(Player player) {
         return player;
     }

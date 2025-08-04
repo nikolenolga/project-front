@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
 
+@SuppressWarnings("ALL")
 @Slf4j
 @RestController
 @RequestMapping("/rest/players")
